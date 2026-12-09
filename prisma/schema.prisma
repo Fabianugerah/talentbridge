@@ -72,6 +72,9 @@ model Profile {
   userId             String   @unique
   user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   educationLevel     String?
+  institution        String?
+  major              String?
+  graduationYear     Int?
   experience         String?
   interestAreas      String[] @default([])
   selfReportedSkills String[] @default([])
