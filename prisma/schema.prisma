@@ -87,6 +87,7 @@ model Competency {
   description String?
   evidence    CompetencyEvidence[]
   careerLinks CareerCompetency[]
+  questions   AssessmentQuestion[]
 }
 
 model CareerProfile {
@@ -117,6 +118,34 @@ model AssessmentCase {
   version     Int                 @default(1)
   isActive    Boolean             @default(true)
   attempts    AssessmentAttempt[]
+  questions   AssessmentQuestion[]
+}
+
+model AssessmentQuestion {
+  id               String             @id @default(cuid())
+  assessmentCaseId String
+  competencyId     String
+  prompt           String
+  order            Int                @default(1)
+
+  assessmentCase AssessmentCase  @relation(fields: [assessmentCaseId], references: [id], onDelete: Cascade)
+  competency     Competency      @relation(fields: [competencyId], references: [id], onDelete: Cascade)
+  options        AssessmentOption[]
+
+  @@unique([assessmentCaseId, order])
+  @@index([competencyId])
+}
+
+model AssessmentOption {
+  id         String @id @default(cuid())
+  questionId String
+  label      String
+  score      Int
+  order      Int    @default(1)
+
+  question AssessmentQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, order])
 }
 
 model AssessmentAttempt {
